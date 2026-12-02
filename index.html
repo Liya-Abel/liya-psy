@@ -520,6 +520,7 @@ section{padding:72px 0;position:relative;scroll-margin-top:40px}
 .bk-pill.on{background:var(--ink);color:var(--paper)}
 .bk-pill.on small{color:var(--paper);opacity:.75}
 .bk-days{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:22px;scrollbar-width:thin}
+.bk-loading{color:var(--muted);padding:14px 4px}
 .bk-day{flex:none;width:72px;border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:10px 0;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}
 .bk-day span{display:block;font-size:.75rem;color:var(--muted);text-transform:lowercase}
 .bk-day b{display:block;font-family:var(--f-head);font-size:1.5rem;font-weight:400;line-height:1.2}
@@ -1648,8 +1649,9 @@ document.getElementById("bkTg").onclick = () => {
 };
 document.getElementById("bkWa").onclick = () => { const m = bkMessage(); hold(); window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener"); };
 q(".bk-pill").forEach(p => p.onclick = () => { bk.fmt = p.dataset.fmt; q(".bk-pill").forEach(x => x.classList.toggle("on", x === p)); renderDays(); });
-renderDays();
-loadHolds(CONFIG.holdsUrl).then(ok => ok && renderDays());
+/* окна показываем только после ответа таблицы, иначе видны уже занятые слоты */
+bkDays.innerHTML = `<span class="bk-loading">Загружаю свободные окна…</span>`;
+loadHolds(CONFIG.holdsUrl).then(() => renderDays());
 
 q("[data-fmt-go]").forEach(a => a.addEventListener("click", () => document.querySelector(`.bk-pill[data-fmt="${a.dataset.fmtGo}"]`).click()));
 

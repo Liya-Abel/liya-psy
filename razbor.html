@@ -867,8 +867,9 @@ function book(where){
 }
 document.getElementById("bkTg").onclick = () => book("tg");
 document.getElementById("bkWa").onclick = () => book("wa");
-renderCal();
-loadHolds(RZ.holdsUrl).then(ok => ok && renderCal());
+/* окна показываем только после ответа таблицы, иначе видны уже занятые слоты */
+slotsEl.innerHTML = `<span class="empty">Загружаю свободные окна…</span>`;
+loadHolds(RZ.holdsUrl).then(() => renderCal());
 
 /* ---------- сертификат ---------- */
 let gfmt = "online";

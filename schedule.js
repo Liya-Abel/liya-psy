@@ -109,7 +109,7 @@ function daySlots(d, { len = SESSION_MIN, brk = BREAK_MIN, lastEarlier = 0, fmt 
 async function loadHolds(url){
   if (!url) return false;
   try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 12000);   // таблица Google отвечает 2–6 секунд
     const j = await (await fetch(url, { signal: ctl.signal })).json();
     if (Array.isArray(j.held)) HELD = j.held;
     if (Array.isArray(j.held90)) HELD90 = j.held90;
